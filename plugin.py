@@ -58,24 +58,23 @@ CACHE = "/usr/lib/enigma2/python/Plugins/Extensions/RadioMaroc/cache.json"
 HIST = "/usr/lib/enigma2/python/Plugins/Extensions/RadioMaroc/history.txt"
 FAV = "/usr/lib/enigma2/python/Plugins/Extensions/RadioMaroc/fav.txt"
 def getCountry(name):
-    try:
-        if "المغرب" in name: return "المغرب"
-        if "الجزائر" in name: return "الجزائر"
-        if "تونس" in name: return "تونس"
-        if "السعودية" in name: return "السعودية"
-        if "مصر" in name: return "مصر"
-        if "العراق" in name: return "العراق"
-        if "الأردن" in name: return "الأردن"
-        if "لبنان" in name: return "لبنان"
-        if "ليبيا" in name: return "ليبيا"
-        if "موريتانيا" in name: return "موريتانيا"
-        if "قطر" in name: return "قطر"
-        if "الكويت" in name: return "الكويت"
-        if "عمان" in name: return "عمان"
-        if "البحرين" in name: return "البحرين"
-        if "الإمارات" in name: return "الإمارات"
-        return "المغرب"
-  class PlayerScreen(Screen):
+    if "المغرب" in name: return "المغرب"
+    if "الجزائر" in name: return "الجزائر"
+    if "تونس" in name: return "تونس"
+    if "السعودية" in name: return "السعودية"
+    if "مصر" in name: return "مصر"
+    if "العراق" in name: return "العراق"
+    if "الأردن" in name: return "الأردن"
+    if "لبنان" in name: return "لبنان"
+    if "ليبيا" in name: return "ليبيا"
+    if "موريتانيا" in name: return "موريتانيا"
+    if "قطر" in name: return "قطر"
+    if "الكويت" in name: return "الكويت"
+    if "عمان" in name: return "عمان"
+    if "البحرين" in name: return "البحرين"
+    if "الإمارات" in name: return "الإمارات"
+    return "المغرب"
+class PlayerScreen(Screen):
     def __init__(self, session, stations, index):
         Screen.__init__(self, session)
         self.skin = chr(60) + 'screen name="PlayerScreen" position="center,center" size="1280,720" title="Radio Maroc" backgroundColor="#000000"' + chr(62) + chr(60) + 'widget name="beacon" position="540,20" size="200,80" font="Regular;50" halign="center" foregroundColor="#ffffff" backgroundColor="#c1272d" /' + chr(62) + chr(60) + 'widget name="title" position="20,120" size="1240,80" font="Regular;60" halign="center" foregroundColor="#ffcc00" backgroundColor="transparent" /' + chr(62) + chr(60) + 'widget name="info" position="20,220" size="1240,60" font="Regular;40" halign="center" foregroundColor="#ffffff" backgroundColor="transparent" /' + chr(62) + chr(60) + 'widget name="flag" position="20,300" size="1240,60" font="Regular;40" halign="center" foregroundColor="#00ff00" backgroundColor="transparent" /' + chr(62) + chr(60) + 'widget name="eq" position="20,380" size="1240,80" font="Regular;70" halign="center" foregroundColor="#00bfff" backgroundColor="transparent" /' + chr(62) + chr(60) + 'widget name="btn_ok" position="20,600" size="250,50" font="Regular;35" halign="center" foregroundColor="#ffffff" backgroundColor="#1a7f1a" /' + chr(62) + chr(60) + 'widget name="btn_exit" position="290,600" size="250,50" font="Regular;35" halign="center" foregroundColor="#ffffff" backgroundColor="#7f1a1a" /' + chr(62) + chr(60) + 'widget name="btn_nav" position="560,600" size="700,50" font="Regular;35" halign="center" foregroundColor="#ffffff" backgroundColor="#1a1a7f" /' + chr(62) + chr(60) + 'widget name="credit" position="20,680" size="1240,30" font="Regular;25" halign="center" foregroundColor="#888888" backgroundColor="transparent" /' + chr(62) + chr(60) + '/screen' + chr(62)
@@ -179,7 +178,7 @@ def getCountry(name):
         url = st[1]
         bit = st[2] if len(st) > 2 else "غير معروف"
         self["info"].setText("البلد: " + getCountry(name) + " | الجودة: " + str(bit) + " | " + url[:40])
-      class RadioMaroc(Screen):
+class RadioMaroc(Screen):
     def __init__(self, session):
         Screen.__init__(self, session)
         self.skin = chr(60) + 'screen name="RadioMaroc" position="center,center" size="1280,720" title="Radio Maroc" backgroundColor="#000000"' + chr(62) + chr(60) + 'widget name="beacon" position="1080,10" size="180,60" font="Regular;40" halign="center" foregroundColor="#ffffff" backgroundColor="#c1272d" /' + chr(62) + chr(60) + 'widget name="title" position="10,10" size="1000,60" font="Regular;45" halign="center" foregroundColor="#ffcc00" backgroundColor="transparent" /' + chr(62) + chr(60) + 'widget name="list" position="10,100" size="1260,460" scrollbarMode="showOnDemand" selectionBackgroundColor="#00bfff" selectionForegroundColor="#000000" font="Regular;35" itemHeight="60" /' + chr(62) + chr(60) + 'widget name="info" position="10,570" size="1260,50" font="Regular;35" foregroundColor="#ffffff" backgroundColor="transparent" /' + chr(62) + chr(60) + 'widget name="btn_ok" position="10,630" size="250,50" font="Regular;35" halign="center" foregroundColor="#ffffff" backgroundColor="#1a7f1a" /' + chr(62) + chr(60) + 'widget name="btn_exit" position="280,630" size="250,50" font="Regular;35" halign="center" foregroundColor="#ffffff" backgroundColor="#7f1a1a" /' + chr(62) + chr(60) + 'widget name="btn_nav" position="550,630" size="720,50" font="Regular;35" halign="center" foregroundColor="#ffffff" backgroundColor="#1a1a7f" /' + chr(62) + chr(60) + 'widget name="credit" position="10,690" size="1260,30" font="Regular;25" halign="center" foregroundColor="#888888" backgroundColor="transparent" /' + chr(62) + chr(60) + '/screen' + chr(62)
@@ -225,8 +224,64 @@ def getCountry(name):
                             self.stations.append((name,u,b))
                 except:
                     pass
-            extra = [("[المغرب] راديو أمازيغ","https://snrtlive.ice.infomaniak.ch/amazigh-128.mp3","128"),("[المغرب] راديو أزوان","https://azawan.ice.infomaniak.ch/azawan-128.mp3","128"),("[المغرب] راديو أتبير","https://atbir.ice.infomaniak.ch/atbir-128.mp3","128"),("[الجزائر] القناة الأولى","http://stream.radioalgerie.dz/chaine1.mp3","128"),("[الجزائر] القناة الثانية","http://stream.radioalgerie.dz/chaine2.mp3","128"),("[الجزائر] القناة الثالثة","http://stream.radioalgerie.dz/chaine3.mp3","128"),("[الجزائر] Jil FM","http://stream.radioalgerie.dz/jilfm.mp3","128"),("[الجزائر] Radio Coran","http://stream.radioalgerie.dz/coran.mp3","128"),("[الجزائر] Radio Culture","http://stream.radioalgerie.dz/culture.mp3","128"),("[الجزائر] Radio Algerie Internationale","http://stream.radioalgerie.dz/internationale.mp3","128"),("[الجزائر] Radio Oran","http://stream.radioalgerie.dz/oran.mp3","128"),("[الجزائر] Radio Constantine","http://stream.radioalgerie.dz/constantine.mp3","128"),("[الجزائر] Radio Annaba","http://stream.radioalgerie.dz/annaba.mp3","128"),("[الجزائر] Radio Setif","http://stream
-          def openRadio(session, **kwargs):
+            extra = [("[المغرب] راديو أمازيغ","https://snrtlive.ice.infomaniak.ch/amazigh-128.mp3","128"),("[المغرب] راديو أزوان","https://azawan.ice.infomaniak.ch/azawan-128.mp3","128"),("[المغرب] راديو أتبير","https://atbir.ice.infomaniak.ch/atbir-128.mp3","128"),("[الجزائر] القناة الأولى","http://stream.radioalgerie.dz/chaine1.mp3","128"),("[الجزائر] القناة الثانية","http://stream.radioalgerie.dz/chaine2.mp3","128"),("[الجزائر] القناة الثالثة","http://stream.radioalgerie.dz/chaine3.mp3","128"),("[الجزائر] Jil FM","http://stream.radioalgerie.dz/jilfm.mp3","128"),("[الجزائر] Radio Coran","http://stream.radioalgerie.dz/coran.mp3","128"),("[الجزائر] Radio Culture","http://stream.radioalgerie.dz/culture.mp3","128"),("[الجزائر] Radio Algerie Internationale","http://stream.radioalgerie.dz/internationale.mp3","128"),("[الجزائر] Radio Oran","http://stream.radioalgerie.dz/oran.mp3","128"),("[الجزائر] Radio Constantine","http://stream.radioalgerie.dz/constantine.mp3","128"),("[الجزائر] Radio Annaba","http://stream.radioalgerie.dz/annaba.mp3","128"),("[الجزائر] Radio Setif","http://stream.radioalgerie.dz/setif.mp3","128"),("[الجزائر] Radio Tizi Ouzou","http://stream.radioalgerie.dz/tiziouzou.mp3","128"),("[الجزائر] Radio Bejaia","http://stream.radioalgerie.dz/bejaia.mp3","128"),("[تونس] Mosaique FM","https://mosaiquefm.ice.infomaniak.ch/mosaiquefm-high.mp3","128"),("[تونس] Radio IFM","https://ifm.ice.infomaniak.ch/ifm-high.mp3","128"),("[تونس] Radio Zitouna","https://zitouna.ice.infomaniak.ch/zitouna-high.mp3","128"),("[تونس] Radio Shems FM","https://shemsfm.ice.infomaniak.ch/shemsfm-high.mp3","128")]
+            for n,u,b in extra:
+                if n not in [x[0] for x in self.stations]:
+                    self.stations.append((n,u,b))
+            self.allStations = list(self.stations)
+            try:
+                open(CACHE,"w").write(json.dumps(self.stations))
+            except:
+                pass
+            self["list"].setList([x[0] + " - " + str(i+1) for i, x in enumerate(self.stations)])
+            self["info"].setText("لقينا " + str(len(self.stations)) + " قناة! اختار و دير موافق")
+        except Exception as e:
+            self["info"].setText("مشكل: " + str(e))
+    def play(self):
+        if not self.stations:
+            return
+        idx = self["list"].getCurrentIndex()
+        self.session.open(PlayerScreen, self.stations, idx)
+    def search(self):
+        self.session.openWithCallback(self.doSearch, VirtualKeyBoard, title="بحث عن قناة", text="")
+    def doSearch(self, text):
+        if text:
+            filtered = [s for s in self.allStations if text.lower() in s[0].lower()]
+            self["list"].setList([s[0] + " - " + str(i+1) for i, s in enumerate(filtered)])
+            self.stations = filtered
+    def toggleFav(self):
+        idx = self["list"].getCurrentIndex()
+        if idx < 0 or idx >= len(self.stations):
+            return
+        name = self.stations[idx][0]
+        try:
+            favs = open(FAV).read().splitlines() if os.path.exists(FAV) else []
+            if name in favs:
+                favs.remove(name)
+                self["info"].setText("تمت إزالة من المفضلة: " + name)
+            else:
+                favs.append(name)
+                self["info"].setText("تمت الإضافة للمفضلة: " + name)
+            open(FAV,"w").write("\n".join(favs))
+        except:
+            pass
+    def showHistory(self):
+        try:
+            if not os.path.exists(HIST):
+                self["info"].setText("ماكاين حتى قناة في الأخيرة")
+                return
+            hist = open(HIST).read().splitlines()
+            hist = list(reversed(hist))[:20]
+            filtered = [s for s in self.allStations if s[0] in hist]
+            if not filtered:
+                self["info"].setText("ماكاين حتى قناة في الأخيرة")
+                return
+            self["list"].setList([s[0] + " - " + str(i+1) for i, s in enumerate(filtered)])
+            self.stations = filtered
+            self["info"].setText("الأخيرة: " + str(len(filtered)) + " قناة")
+        except Exception as e:
+            self["info"].setText("مشكل: " + str(e))
+def openRadio(session, **kwargs):
     session.open(RadioMaroc)
 def main(session, **kwargs):
     code = getCode()
