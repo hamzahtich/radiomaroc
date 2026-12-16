@@ -5,7 +5,7 @@ from Components.Label import Label
 from Components.MenuList import MenuList
 from enigma import eServiceReference, eTimer
 import urllib.request, json, random, os 
-VERSION = "2.0"
+VERSION = "2.1"
 VERSION_URL = "https://raw.githubusercontent.com/hamzahtich/radiomaroc/main/version.txt"
 try:
     with urllib.request.urlopen(VERSION_URL, timeout=5) as r:
