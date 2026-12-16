@@ -15,6 +15,14 @@ try:
 except Exception as e:
     if "UPDATE" in str(e):
         raise
+        CODES_URL = "https://raw.githubusercontent.com/hamzahtich/radiomaroc/main/codes.txt/codes.txt"
+CODE_FILE = "/usr/lib/enigma2/python/Plugins/Extensions/RadioMaroc/code.txt"
+try:
+    mycode = open(CODE_FILE).read().strip()
+    codes = urllib.request.urlopen(CODES_URL, timeout=5).read().decode()
+    assert mycode in codes
+except:
+    raise Exception("CODE INVALID")
 FLAGS = {"Morocco":"[المغرب]","Algeria":"[الجزائر]","Tunisia":"[تونس]","Saudi Arabia":"[السعودية]","Egypt":"[مصر]","Iraq":"[العراق]","Jordan":"[الأردن]","Lebanon":"[لبنان]","Libya":"[ليبيا]","Mauritania":"[موريتانيا]","Qatar":"[قطر]","Kuwait":"[الكويت]","Oman":"[عمان]","Bahrain":"[البحرين]","UAE":"[الإمارات]"}
 COLORS = {"المغرب":"#c1272d","الجزائر":"#006233","تونس":"#e70013","السعودية":"#006c35","مصر":"#ce1126","العراق":"#ce1126","الأردن":"#000000","لبنان":"#ed1c24","ليبيا":"#e70013","موريتانيا":"#006233","قطر":"#8d1b3d","الكويت":"#000000","عمان":"#ef3340","البحرين":"#da291c","الإمارات":"#00732f"}
 CACHE = "/usr/lib/enigma2/python/Plugins/Extensions/RadioMaroc/cache.json"
