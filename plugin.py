@@ -4,7 +4,17 @@ from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.MenuList import MenuList
 from enigma import eServiceReference, eTimer
-import urllib.request, json, random, os
+import urllib.request, json, random, os 
+VERSION = "2.0"
+VERSION_URL = "https://raw.githubusercontent.com/hamzahtich/radiomaroc/main/version.txt"
+try:
+    with urllib.request.urlopen(VERSION_URL, timeout=5) as r:
+        latest = r.read().decode().strip()
+    if latest != VERSION:
+        raise Exception("UPDATE REQUIRED")
+except Exception as e:
+    if "UPDATE" in str(e):
+        raise
 FLAGS = {"Morocco":"[المغرب]","Algeria":"[الجزائر]","Tunisia":"[تونس]","Saudi Arabia":"[السعودية]","Egypt":"[مصر]","Iraq":"[العراق]","Jordan":"[الأردن]","Lebanon":"[لبنان]","Libya":"[ليبيا]","Mauritania":"[موريتانيا]","Qatar":"[قطر]","Kuwait":"[الكويت]","Oman":"[عمان]","Bahrain":"[البحرين]","UAE":"[الإمارات]"}
 COLORS = {"المغرب":"#c1272d","الجزائر":"#006233","تونس":"#e70013","السعودية":"#006c35","مصر":"#ce1126","العراق":"#ce1126","الأردن":"#000000","لبنان":"#ed1c24","ليبيا":"#e70013","موريتانيا":"#006233","قطر":"#8d1b3d","الكويت":"#000000","عمان":"#ef3340","البحرين":"#da291c","الإمارات":"#00732f"}
 CACHE = "/usr/lib/enigma2/python/Plugins/Extensions/RadioMaroc/cache.json"
