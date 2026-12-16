@@ -74,9 +74,7 @@ def getCountry(name):
         if "عمان" in name: return "عمان"
         if "البحرين" in name: return "البحرين"
         if "الإمارات" in name: return "الإمارات"
-    except:
-        pass
-    return "المغرب"
+        return "المغرب"
   class PlayerScreen(Screen):
     def __init__(self, session, stations, index):
         Screen.__init__(self, session)
