@@ -289,7 +289,13 @@ class RadioMaroc(Screen):
             self["info"].setText("الأخيرة: " + str(len(filtered)) + " قناة")
         except Exception as e:
             self["info"].setText("مشكل: " + str(e))
-def main(session, **kwargs):
+def openRadio(session, **kwargs):
     session.open(RadioMaroc)
+def main(session, **kwargs):
+    code = getCode()
+    if code and checkCode(code):
+        session.open(RadioMaroc)
+    else:
+        session.openWithCallback(lambda ret: session.open(RadioMaroc) if getCode() and checkCode(getCode()) else None, CodeScreen)
 def Plugins(**kwargs):
     return [PluginDescriptor(name="Radio Maroc", description="Radio Maroc", where=PluginDescriptor.WHERE_PLUGINMENU, fnc=main)]
