@@ -17,12 +17,45 @@ except Exception as e:
         raise
         CODES_URL = "https://raw.githubusercontent.com/hamzahtich/radiomaroc/main/codes.txt/codes.txt"
 CODE_FILE = "/usr/lib/enigma2/python/Plugins/Extensions/RadioMaroc/code.txt"
-try:
-    mycode = open(CODE_FILE).read().strip()
-    codes = urllib.request.urlopen(CODES_URL, timeout=5).read().decode()
-    assert mycode in codes
-except:
-    raise Exception("CODE INVALID")
+import urllib.request
+def getCode():
+    try:
+        return open(CODE_FILE).read().strip()
+    except:
+        return ""
+def checkCode(code):
+    try:
+        codes = urllib.request.urlopen(CODES_URL, timeout=5).read().decode()
+        return code in codes
+    except:
+        return False
+def saveCode(code):
+    from Screens.Screen import Screen
+from Components.Label import Label
+from Components.ActionMap import ActionMap
+from Screens.VirtualKeyBoard import VirtualKeyBoard
+class CodeScreen(Screen):
+    skin = """<screen position="center,center" size="600,200" title="Radio Maroc - Code"></screen>"""
+    def __init__(self, session):
+        Screen.__init__(self, session)
+        self["text"] = Label("دخل الكود")
+        self["key_red"] = Label("خروج")
+        self["key_green"] = Label("دخول")
+        self["actions"] = ActionMap(["OkCancelActions", "ColorActions"], {"ok": self.askCode, "cancel": self.close, "red": self.close, "green": self.askCode}, -1)
+        self.code = getCode()
+        if self.code and checkCode(self.code):
+            self.close()
+    def askCode(self):
+        self.session.openWithCallback(self.gotCode, VirtualKeyBoard, title="دخل الكود", text=self.code)
+    def gotCode(self, code):
+        if not code:
+            return
+        if checkCode(code):
+            saveCode(code)
+            self.close()
+        else:
+            self["text"].setText("CODE INVALID - عاود")
+    open(CODE_FILE, "w").write(code)
 FLAGS = {"Morocco":"[المغرب]","Algeria":"[الجزائر]","Tunisia":"[تونس]","Saudi Arabia":"[السعودية]","Egypt":"[مصر]","Iraq":"[العراق]","Jordan":"[الأردن]","Lebanon":"[لبنان]","Libya":"[ليبيا]","Mauritania":"[موريتانيا]","Qatar":"[قطر]","Kuwait":"[الكويت]","Oman":"[عمان]","Bahrain":"[البحرين]","UAE":"[الإمارات]"}
 COLORS = {"المغرب":"#c1272d","الجزائر":"#006233","تونس":"#e70013","السعودية":"#006c35","مصر":"#ce1126","العراق":"#ce1126","الأردن":"#000000","لبنان":"#ed1c24","ليبيا":"#e70013","موريتانيا":"#006233","قطر":"#8d1b3d","الكويت":"#000000","عمان":"#ef3340","البحرين":"#da291c","الإمارات":"#00732f"}
 CACHE = "/usr/lib/enigma2/python/Plugins/Extensions/RadioMaroc/cache.json"
